@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
+import { Notice } from '../components/Notice.tsx'
 import { BookingDialog } from '../events/BookingDialog.tsx'
 import { EventCard } from '../events/EventCard.tsx'
 import { EventFilters } from '../events/EventFilters.tsx'
@@ -42,16 +43,12 @@ export function EventsPage() {
       <div className="mt-6 space-y-6">
         <EventFilters onSearch={(values) => setQuery(toSearchQuery(values))} />
         {notice && (
-          // Sticky, so it is seen after booking an event far down the page.
-          <p
-            role="status"
-            className="sticky top-4 z-10 rounded-md border border-gray-400 bg-gray-200 p-3 text-sm"
-          >
+          <Notice>
             {notice}{' '}
             <Link to="/bookings" className="font-medium underline">
               See my bookings
             </Link>
-          </p>
+          </Notice>
         )}
         <ErrorMessage message={error} />
         {!events && !error && <p className="text-gray-600">Loading events…</p>}

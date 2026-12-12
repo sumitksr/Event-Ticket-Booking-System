@@ -1,9 +1,9 @@
 import type { FormEvent } from 'react'
 import { Button } from '../components/Button.tsx'
+import { CategoryField } from '../components/CategoryField.tsx'
 import { TextField } from '../components/TextField.tsx'
 import type { FilterValues } from './filters.ts'
 
-const CATEGORY_SUGGESTIONS = ['concert', 'conference', 'sports', 'theatre']
 const priceLimits = { type: 'number', min: 0, max: 1_000_000, step: 0.01 }
 
 interface EventFiltersProps {
@@ -42,12 +42,7 @@ export function EventFilters({ onSearch }: EventFiltersProps) {
         </summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <TextField label="Venue" name="venue" />
-          <TextField label="Category" name="category" list="categories" />
-          <datalist id="categories">
-            {CATEGORY_SUGGESTIONS.map((category) => (
-              <option key={category} value={category} />
-            ))}
-          </datalist>
+          <CategoryField />
           <TextField label="From date" name="from" type="date" max="9999-12-31" />
           <TextField label="To date" name="to" type="date" max="9999-12-31" />
           <TextField label="Lowest price ($)" name="minPrice" {...priceLimits} />

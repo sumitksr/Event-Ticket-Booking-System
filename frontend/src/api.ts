@@ -8,7 +8,7 @@ export class ApiError extends Error {
 }
 
 export interface RequestOptions {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
   body?: object
   token?: string
 }
@@ -31,6 +31,9 @@ export async function sendRequest<Reply>(
   } catch {
     throw new Error('Could not reach the server. Please try again.')
   }
+
+  // 204 means it worked and there is nothing to return.
+  if (response.status === 204) return undefined as Reply
 
   // The reply may not be JSON, for example when a proxy fails.
   const reply = await response.json().catch(() => null)

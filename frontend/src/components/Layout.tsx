@@ -24,6 +24,11 @@ export function Layout() {
             <NavLink to="/bookings" className={linkStyle}>
               My bookings
             </NavLink>
+            {session?.user.role === 'ADMIN' && (
+              <NavLink to="/admin" className={linkStyle}>
+                Manage events
+              </NavLink>
+            )}
           </nav>
           <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-4 text-sm">
             <span className="truncate text-gray-600">{session?.user.name}</span>
