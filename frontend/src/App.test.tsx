@@ -196,11 +196,10 @@ describe('register page', () => {
     )
   })
 
-  it('does not send a password that is too short', async () => {
+  // Browsers enforce this limit, but the simulated one in these tests doesn't.
+  it('asks for a password of at least 8 characters', () => {
     openApp('/register')
 
-    await fillAndSubmit({ ...details, Password: 'short' }, 'Register')
-
-    expect(fetch).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Password')).toHaveAttribute('minlength', '8')
   })
 })
