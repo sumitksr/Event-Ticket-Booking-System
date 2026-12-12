@@ -10,8 +10,9 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      # The lock file needs npm 11, which comes with Node 24.
       - key: NODE_VERSION
-        value: 22.22.2
+        value: 24.24.0
       # Prisma needs this to be set, but the live site uses Turso instead.
       - key: DATABASE_URL
         value: file:./unused.db
