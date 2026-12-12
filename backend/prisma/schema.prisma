@@ -10,3 +10,59 @@ datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
 }
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+}
+
+model Event {
+  id             Int       @id @default(autoincrement())
+  code           String    @unique
+  name           String
+  venue          String
+  category       String
+  startsAt       DateTime
+  /// Money is stored in whole cents to avoid decimal rounding errors.
+  priceCents     Int
+  seatsAvailable Int
+  description    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  bookings       Booking[]
+}
+
+/// Bookings are never deleted: cancelling one only changes its status.
+model Booking {
+  id              Int           @id @default(autoincrement())
+  userId          Int
+  eventId         Int
+  tickets         Int
+  /// Price at the time of booking, so later event price changes don't affect it.
+  totalPriceCents Int
+  status          BookingStatus @default(CONFIRMED)
+  bookedAt        DateTime      @default(now())
+  cancelledAt     DateTime?
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// Restrict: an event that has bookings cannot be deleted.
+  event Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([eventId])
+}
