@@ -1,7 +1,6 @@
 import type { RequestHandler } from 'express'
-import jwt from 'jsonwebtoken'
-import { config } from '../config.js'
 import { HttpError } from '../errors.js'
+import { readToken } from './auth.tokens.js'
 
 /** Allows only logged-in users and stores who they are in res.locals.user. */
 export const requireAuth: RequestHandler = (req, res, next) => {
@@ -9,8 +8,7 @@ export const requireAuth: RequestHandler = (req, res, next) => {
 
   try {
     if (scheme !== 'Bearer' || !token) throw new Error('No bearer token')
-    const payload = jwt.verify(token, config.jwtSecret) as jwt.JwtPayload
-    res.locals.user = { id: Number(payload.sub), role: payload.role }
+    res.locals.user = readToken(token)
   } catch {
     throw new HttpError(401, 'Please log in to continue')
   }

@@ -1,25 +1,16 @@
 import bcrypt from 'bcryptjs'
-import jwt from 'jsonwebtoken'
 import { Prisma, type User } from '../../generated/prisma/client.js'
-import { config } from '../config.js'
 import { prisma } from '../database.js'
 import { HttpError } from '../errors.js'
 import type { LoginInput, RegisterInput } from './auth.schemas.js'
+import { createToken } from './auth.tokens.js'
 
 const HASH_ROUNDS = 10
-const TOKEN_LIFETIME = '1d'
 const UNIQUE_CONSTRAINT_FAILED = 'P2002'
 
 /** Picks the fields that are safe to return, leaving out the password hash. */
 function toPublicUser({ id, name, email, role }: User) {
   return { id, name, email, role }
-}
-
-function createToken(user: User) {
-  return jwt.sign({ role: user.role }, config.jwtSecret, {
-    subject: String(user.id),
-    expiresIn: TOKEN_LIFETIME,
-  })
 }
 
 export async function registerUser({ name, email, password }: RegisterInput) {
