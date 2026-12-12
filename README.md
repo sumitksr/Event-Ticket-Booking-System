@@ -93,6 +93,8 @@ Open http://localhost:5173. Register to use the app as a normal user, or log in 
 
 ## Deployment
 
+> **The first load can be slow.** The backend runs on Render's free plan, which goes to sleep when nobody uses it. If the live site doesn't respond at first, please wait up to 120 seconds for it to wake up, then try again.
+
 | Part | Where | Settings |
 | --- | --- | --- |
 | Frontend | Vercel | `frontend/vercel.json`, which also sends `/api` calls to the backend |
