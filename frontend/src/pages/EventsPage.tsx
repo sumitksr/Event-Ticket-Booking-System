@@ -39,7 +39,10 @@ export function EventsPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Events</h1>
+      <h1 className="text-3xl font-bold">Events</h1>
+      <p className="mt-1 text-stone-600">
+        Find something worth going to, and book your seat in seconds.
+      </p>
       <div className="mt-6 space-y-6">
         <EventFilters onSearch={(values) => setQuery(toSearchQuery(values))} />
         {notice && (
@@ -51,9 +54,9 @@ export function EventsPage() {
           </Notice>
         )}
         <ErrorMessage message={error} />
-        {!events && !error && <p className="text-gray-600">Loading events…</p>}
+        {!events && !error && <p className="text-stone-600">Loading events…</p>}
         {events?.length === 0 && (
-          <p className="text-gray-600">No upcoming events found.</p>
+          <p className="text-stone-600">No upcoming events found.</p>
         )}
         {events && events.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

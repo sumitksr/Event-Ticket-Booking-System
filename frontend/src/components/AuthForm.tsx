@@ -39,12 +39,12 @@ export function AuthForm({
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4 py-12 text-gray-900">
-      <p className="mb-6 font-semibold">Event Tickets</p>
-      <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-6 sm:p-8">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-stone-900 px-4 py-12 text-stone-900">
+      <p className="mb-6 text-xl font-semibold text-white">Event Tickets</p>
+      <div className="w-full max-w-sm rounded-xl border-t-4 border-brand bg-white p-6 sm:p-8">
         <h1 className="text-2xl font-semibold">{title}</h1>
         {notice && (
-          <p role="status" className="mt-4 rounded-md bg-gray-100 p-3 text-sm">
+          <p role="status" className="mt-4 rounded-md bg-stone-100 p-3 text-sm">
             {notice}
           </p>
         )}
@@ -55,7 +55,7 @@ export function AuthForm({
             {isSubmitting ? 'Please wait…' : submitLabel}
           </Button>
         </form>
-        <p className="mt-6 text-center text-sm text-gray-600">{footer}</p>
+        <p className="mt-6 text-center text-sm text-stone-600">{footer}</p>
       </div>
     </main>
   )

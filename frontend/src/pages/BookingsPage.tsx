@@ -37,12 +37,12 @@ export function BookingsPage() {
         {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
         {!bookings && !error && (
-          <p className="text-gray-600">Loading bookings…</p>
+          <p className="text-stone-600">Loading bookings…</p>
         )}
         {bookings?.length === 0 && (
-          <p className="text-gray-600">
+          <p className="text-stone-600">
             You have no bookings yet.{' '}
-            <Link to="/" className="font-medium text-black underline">
+            <Link to="/" className="font-medium text-brand underline">
               Find an event
             </Link>
           </p>
@@ -71,7 +71,7 @@ export function BookingsPage() {
           onSubmit={() => cancel(selected)}
           onClose={() => setSelected(undefined)}
         >
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-stone-600">
             Your {formatTickets(selected.tickets)} for {selected.event.name} will
             be released. This can't be undone.
           </p>

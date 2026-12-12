@@ -26,7 +26,7 @@ export function BookingDialog({ event, onBook, onClose }: BookingDialogProps) {
       onSubmit={() => onBook(tickets)}
       onClose={onClose}
     >
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-stone-600">
         {formatDateTime(event.startsAt)} · {event.venue}
       </p>
       <div>
@@ -53,7 +53,7 @@ export function BookingDialog({ event, onBook, onClose }: BookingDialogProps) {
             autoFocus
             value={value}
             onChange={(change) => setValue(change.target.value)}
-            className="w-full min-w-0 rounded-md border border-gray-400 px-3 py-2 text-center"
+            className="w-full min-w-0 rounded-md border border-stone-400 px-3 py-2 text-center"
           />
           <Button
             variant="secondary"
@@ -64,11 +64,11 @@ export function BookingDialog({ event, onBook, onClose }: BookingDialogProps) {
             +
           </Button>
         </div>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 text-sm text-stone-600">
           {event.seatsAvailable} available
         </p>
       </div>
-      <p className="flex items-baseline justify-between border-t border-gray-200 pt-4">
+      <p className="flex items-baseline justify-between border-t border-stone-200 pt-4">
         <span>Total</span>
         <output htmlFor={inputId} className="text-xl font-semibold">
           {isValid ? formatMoney(event.priceCents * tickets) : '–'}

@@ -5,7 +5,7 @@ import type { Session } from '../auth/session.ts'
 import { AuthForm } from '../components/AuthForm.tsx'
 import { TextField } from '../components/TextField.tsx'
 
-const linkStyle = 'font-medium text-black underline'
+const linkStyle = 'font-medium text-brand underline'
 
 export function LoginPage() {
   const { logIn } = useAuth()

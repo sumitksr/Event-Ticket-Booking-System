@@ -23,13 +23,13 @@ export function AdminEventRow({
   ]
 
   return (
-    <li className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-5 md:flex-row md:items-center">
+    <li className="flex flex-col gap-4 rounded-lg border border-stone-200 bg-white p-5 md:flex-row md:items-center">
       <div className="flex min-w-0 flex-1 gap-4">
         <DateTile isoDate={event.startsAt} />
         <div className="min-w-0">
-          <p className="text-sm break-words text-gray-600">{event.code}</p>
+          <p className="text-sm break-words text-stone-600">{event.code}</p>
           <h2 className="text-lg font-semibold break-words">{event.name}</h2>
-          <p className="text-sm break-words text-gray-600">
+          <p className="text-sm break-words text-stone-600">
             {formatDateTime(event.startsAt)} · {event.venue}
           </p>
           <p className="mt-2 text-sm font-medium">

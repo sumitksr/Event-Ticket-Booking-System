@@ -74,7 +74,7 @@ export function FormDialog({
       ref={dialog}
       aria-labelledby={titleId}
       onCancel={onClose}
-      className={`m-auto w-[calc(100%-2rem)] rounded-lg bg-white p-6 text-gray-900 backdrop:bg-black/50 ${widths[size]}`}
+      className={`m-auto w-[calc(100%-2rem)] rounded-lg bg-white p-6 text-stone-900 backdrop:bg-black/50 ${widths[size]}`}
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <h2 id={titleId} className="text-xl font-semibold">

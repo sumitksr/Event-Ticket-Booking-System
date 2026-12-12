@@ -66,9 +66,9 @@ export function AdminPage() {
       <div className="mt-6 space-y-6">
         {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
-        {!events && !error && <p className="text-gray-600">Loading events…</p>}
+        {!events && !error && <p className="text-stone-600">Loading events…</p>}
         {upcomingEvents?.length === 0 && (
-          <p className="text-gray-600">There are no upcoming events.</p>
+          <p className="text-stone-600">There are no upcoming events.</p>
         )}
         {upcomingEvents && upcomingEvents.length > 0 && eventList(upcomingEvents)}
         {pastEvents && pastEvents.length > 0 && (
@@ -140,7 +140,7 @@ export function AdminPage() {
           }
           onClose={close}
         >
-          <p className="text-sm text-gray-600">This can't be undone.</p>
+          <p className="text-sm text-stone-600">This can't be undone.</p>
         </FormDialog>
       )}
     </>

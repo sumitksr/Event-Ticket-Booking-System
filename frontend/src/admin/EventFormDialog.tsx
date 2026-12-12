@@ -72,7 +72,7 @@ export function EventFormDialog({ event, onSave, onClose }: EventFormDialogProps
           name="description"
           rows={3}
           defaultValue={event?.description ?? ''}
-          className="mt-1 w-full rounded-md border border-gray-400 bg-white px-3 py-2 focus:border-black focus:outline-1 focus:outline-black"
+          className="mt-1 w-full rounded-md border border-stone-400 bg-white px-3 py-2 focus:border-brand focus:outline-1 focus:outline-brand"
         />
       </div>
     </FormDialog>
