@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { app } from '../src/app.js'
+import { bookTickets } from '../src/bookings/bookings.service.js'
 import { clearDatabase, prisma } from './helpers/database.js'
 import { createEvent, daysFromNow } from './helpers/events.js'
 import { createUser } from './helpers/users.js'
@@ -138,6 +139,52 @@ describe('POST /api/events/:id/book', () => {
     expect(statuses).toEqual([201, 201, 201, 409, 409])
     expect(await prisma.booking.count()).toBe(3)
     expect(await seatsLeft(event.id)).toBe(0)
+  })
+
+  it('gives the last seats to only one of two people booking together', async () => {
+    const event = await createEvent({ seatsAvailable: 2 })
+
+    const responses = await Promise.all([
+      book(event.id, { tickets: 2 }, asha),
+      book(event.id, { tickets: 2 }, ravi),
+    ])
+
+    const statuses = responses.map((response) => response.status).sort()
+    expect(statuses).toEqual([201, 409])
+    const winner = responses.find((response) => response.status === 201)!
+    const loser = responses.find((response) => response.status === 409)!
+    expect(loser.body).toEqual({ error: 'Not enough seats available' })
+    expect(await prisma.booking.findMany()).toMatchObject([
+      { id: winner.body.booking.id, userId: winner.body.booking.userId },
+    ])
+    expect(await seatsLeft(event.id)).toBe(0)
+  })
+
+  it('gives the seats back if saving the booking fails', async () => {
+    const event = await createEvent({ seatsAvailable: 10 })
+
+    // The database refuses a booking for a user that does not exist.
+    await expect(bookTickets(UNKNOWN_ID, event.id, 2)).rejects.toThrow()
+
+    expect(await prisma.booking.count()).toBe(0)
+    expect(await seatsLeft(event.id)).toBe(10)
+  })
+
+  it('stops an admin deleting an event once it has been booked', async () => {
+    const admin = await createUser('admin', 'ADMIN')
+    const event = await createEvent()
+    await book(event.id, { tickets: 1 })
+
+    const response = await request(app)
+      .delete(`/api/events/${event.id}`)
+      .set('Authorization', admin.auth)
+
+    expect(response.status).toBe(409)
+    expect(response.body).toEqual({
+      error: 'An event with bookings cannot be deleted',
+    })
+    expect(await prisma.event.count()).toBe(1)
+    expect(await prisma.booking.count()).toBe(1)
   })
 
   it('returns 404 for an unknown event', async () => {
