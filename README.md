@@ -2,6 +2,8 @@
 
 A full-stack app for finding events and booking tickets, built for the Incubyte TDD kata. People can register, search upcoming events, book tickets and cancel their bookings. Admins can add, edit and delete events, and change how many seats they have.
 
+**Live site:** https://incubyte.sumitksr.xyz (the first load can take up to 120 seconds while the server wakes up)
+
 ![The events page](docs/screenshots/events.png)
 
 - [What it does](#what-it-does)
