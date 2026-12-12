@@ -93,10 +93,11 @@ Open http://localhost:5173. Register to use the app as a normal user, or log in 
 
 ## API
 
-Every route except register and login needs the header `Authorization: Bearer <token>`. Errors always look like `{ "error": "What went wrong" }`.
+Every route except health, register and login needs the header `Authorization: Bearer <token>`. Errors always look like `{ "error": "What went wrong" }`.
 
 | Route | Who | What it does |
 | --- | --- | --- |
+| `GET /api/health` | Anyone | Returns `{ "status": "ok" }` while the server is running |
 | `POST /api/auth/register` | Anyone | Creates an account |
 | `POST /api/auth/login` | Anyone | Returns a token that lasts one day |
 | `GET /api/events` | Logged in | Lists upcoming events |
