@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { Button } from '../components/Button.tsx'
 import { FormDialog } from '../components/FormDialog.tsx'
+import { inputStyle } from '../components/inputStyle.ts'
 import { formatDateTime, formatMoney } from '../format.ts'
 import type { TicketEvent } from '../types.ts'
 
@@ -53,7 +54,7 @@ export function BookingDialog({ event, onBook, onClose }: BookingDialogProps) {
             autoFocus
             value={value}
             onChange={(change) => setValue(change.target.value)}
-            className="w-full min-w-0 rounded-md border border-stone-400 px-3 py-2 text-center"
+            className={`min-w-0 text-center ${inputStyle}`}
           />
           <Button
             variant="secondary"

@@ -3,14 +3,11 @@ import {
   useId,
   useLayoutEffect,
   useRef,
-  useState,
-  type FormEvent,
   type ReactNode,
 } from 'react'
+import { useFormSubmit, type FormValues } from '../hooks/useFormSubmit.ts'
 import { Button } from './Button.tsx'
 import { ErrorMessage } from './ErrorMessage.tsx'
-
-export type FormValues = Record<string, string>
 
 const widths = { small: 'max-w-sm', large: 'max-w-xl' }
 
@@ -41,8 +38,7 @@ export function FormDialog({
   const dialog = useRef<HTMLDialogElement>(null)
   const errorBox = useRef<HTMLDivElement>(null)
   const titleId = useId()
-  const [error, setError] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { error, isSubmitting, handleSubmit } = useFormSubmit(onSubmit)
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -54,20 +50,6 @@ export function FormDialog({
   useEffect(() => {
     if (error) errorBox.current?.scrollIntoView({ block: 'center' })
   }, [error])
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const values = Object.fromEntries(new FormData(event.currentTarget))
-    setError('')
-    setIsSubmitting(true)
-    try {
-      await onSubmit(values as FormValues)
-    } catch (error) {
-      setError((error as Error).message)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   return (
     <dialog

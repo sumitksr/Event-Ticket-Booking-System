@@ -6,6 +6,7 @@ import { BookingDialog } from '../events/BookingDialog.tsx'
 import { EventCard } from '../events/EventCard.tsx'
 import { EventFilters } from '../events/EventFilters.tsx'
 import { toSearchQuery } from '../events/filters.ts'
+import { hasStarted } from '../events/hasStarted.ts'
 import { formatTickets } from '../format.ts'
 import { useApi } from '../hooks/useApi.ts'
 import { useApiData } from '../hooks/useApiData.ts'
@@ -64,7 +65,7 @@ export function EventsPage() {
               <EventCard
                 key={event.id}
                 event={event}
-                hasStarted={Date.parse(event.startsAt) <= now}
+                hasStarted={hasStarted(event, now)}
                 onBook={() => {
                   setNotice('')
                   setSelected(event)

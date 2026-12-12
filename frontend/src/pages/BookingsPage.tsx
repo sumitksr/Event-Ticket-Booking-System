@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { BookingCard } from '../bookings/BookingCard.tsx'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
 import { FormDialog } from '../components/FormDialog.tsx'
 import { Notice } from '../components/Notice.tsx'
+import { TextLink } from '../components/TextLink.tsx'
+import { hasStarted } from '../events/hasStarted.ts'
 import { formatTickets } from '../format.ts'
 import { useApi } from '../hooks/useApi.ts'
 import { useApiData } from '../hooks/useApiData.ts'
@@ -42,9 +43,7 @@ export function BookingsPage() {
         {bookings?.length === 0 && (
           <p className="text-stone-600">
             You have no bookings yet.{' '}
-            <Link to="/" className="font-medium text-brand underline">
-              Find an event
-            </Link>
+            <TextLink to="/">Find an event</TextLink>
           </p>
         )}
         {bookings && bookings.length > 0 && (
@@ -53,7 +52,7 @@ export function BookingsPage() {
               <BookingCard
                 key={booking.id}
                 booking={booking}
-                hasStarted={Date.parse(booking.event.startsAt) <= now}
+                hasStarted={hasStarted(booking.event, now)}
                 onCancel={() => {
                   setNotice('')
                   setSelected(booking)

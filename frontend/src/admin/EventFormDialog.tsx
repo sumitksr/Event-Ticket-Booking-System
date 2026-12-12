@@ -1,8 +1,10 @@
 import { useId } from 'react'
 import { CategoryField } from '../components/CategoryField.tsx'
 import { FormDialog } from '../components/FormDialog.tsx'
+import { inputStyle } from '../components/inputStyle.ts'
 import { TextField } from '../components/TextField.tsx'
 import { useNow } from '../hooks/useNow.ts'
+import { hasStarted } from '../events/hasStarted.ts'
 import type { TicketEvent } from '../types.ts'
 import { toDateTimeInput, toEventRequest, type EventRequest } from './eventForm.ts'
 
@@ -17,7 +19,7 @@ export function EventFormDialog({ event, onSave, onClose }: EventFormDialogProps
   const descriptionId = useId()
   const now = useNow()
   // A past event keeps its date, but no other event can be moved into the past.
-  const isPast = event !== undefined && Date.parse(event.startsAt) <= now
+  const isPast = event !== undefined && hasStarted(event, now)
 
   return (
     <FormDialog
@@ -72,7 +74,7 @@ export function EventFormDialog({ event, onSave, onClose }: EventFormDialogProps
           name="description"
           rows={3}
           defaultValue={event?.description ?? ''}
-          className="mt-1 w-full rounded-md border border-stone-400 bg-white px-3 py-2 focus:border-brand focus:outline-1 focus:outline-brand"
+          className={`mt-1 ${inputStyle}`}
         />
       </div>
     </FormDialog>

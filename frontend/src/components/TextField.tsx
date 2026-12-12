@@ -1,4 +1,5 @@
 import { useId, type ComponentProps } from 'react'
+import { inputStyle } from './inputStyle.ts'
 
 interface TextFieldProps extends ComponentProps<'input'> {
   label: string
@@ -17,7 +18,7 @@ export function TextField({ label, hint, ...inputProps }: TextFieldProps) {
       <input
         id={id}
         aria-describedby={hint && hintId}
-        className="mt-1 w-full rounded-md border border-stone-400 bg-white px-3 py-2 focus:border-brand focus:outline-1 focus:outline-brand"
+        className={`mt-1 ${inputStyle}`}
         {...inputProps}
       />
       {hint && (

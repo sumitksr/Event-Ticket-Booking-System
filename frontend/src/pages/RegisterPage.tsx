@@ -1,9 +1,8 @@
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { sendRequest } from '../api.ts'
 import { AuthForm } from '../components/AuthForm.tsx'
 import { TextField } from '../components/TextField.tsx'
-
-const linkStyle = 'font-medium text-brand underline'
+import { TextLink } from '../components/TextLink.tsx'
 
 export function RegisterPage() {
   const navigate = useNavigate()
@@ -21,9 +20,7 @@ export function RegisterPage() {
       footer={
         <>
           Already have an account?{' '}
-          <Link to="/login" className={linkStyle}>
-            Log in
-          </Link>
+          <TextLink to="/login">Log in</TextLink>
         </>
       }
     >

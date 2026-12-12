@@ -1,4 +1,4 @@
-import type { FormValues } from '../components/FormDialog.tsx'
+import type { FormValues } from '../hooks/useFormSubmit.ts'
 
 const MINUTE_IN_MS = 60_000
 

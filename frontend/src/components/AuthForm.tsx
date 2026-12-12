@@ -1,4 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useFormSubmit, type FormValues } from '../hooks/useFormSubmit.ts'
 import { Button } from './Button.tsx'
 import { ErrorMessage } from './ErrorMessage.tsx'
 
@@ -7,7 +8,7 @@ interface AuthFormProps {
   submitLabel: string
   notice?: string
   /** Receives the field values. Any error it throws is shown in the form. */
-  onSubmit: (values: Record<string, string>) => Promise<void>
+  onSubmit: (values: FormValues) => Promise<void>
   children: ReactNode
   footer: ReactNode
 }
@@ -21,22 +22,7 @@ export function AuthForm({
   children,
   footer,
 }: AuthFormProps) {
-  const [error, setError] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const values = Object.fromEntries(new FormData(event.currentTarget))
-    setError('')
-    setIsSubmitting(true)
-    try {
-      await onSubmit(values as Record<string, string>)
-    } catch (error) {
-      setError((error as Error).message)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+  const { error, isSubmitting, handleSubmit } = useFormSubmit(onSubmit)
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-stone-900 px-4 py-12 text-stone-900">
