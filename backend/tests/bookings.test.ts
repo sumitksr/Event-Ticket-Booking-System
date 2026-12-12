@@ -86,6 +86,34 @@ describe('POST /api/events/:id/book', () => {
     expect(await seatsLeft(event.id)).toBe(7)
   })
 
+  it('records when the booking was made', async () => {
+    const event = await createEvent()
+    const before = Date.now()
+
+    const response = await book(event.id, { tickets: 1 })
+
+    const bookedAt = Date.parse(response.body.booking.bookedAt)
+    expect(bookedAt).toBeGreaterThanOrEqual(before)
+    expect(bookedAt).toBeLessThanOrEqual(Date.now())
+  })
+
+  it('keeps the price at the time of booking when the event price changes', async () => {
+    const event = await createEvent({ priceCents: 2500 })
+    await book(event.id, { tickets: 2 })
+    await prisma.event.update({
+      where: { id: event.id },
+      data: { priceCents: 4000 },
+    })
+    await book(event.id, { tickets: 2 })
+
+    const response = await myBookings()
+
+    const totals = response.body.bookings.map(
+      (booking: { totalPriceCents: number }) => booking.totalPriceCents,
+    )
+    expect(totals).toEqual([8000, 5000]) // Newest first.
+  })
+
   it('allows booking every remaining seat', async () => {
     const event = await createEvent({ seatsAvailable: 2 })
 
