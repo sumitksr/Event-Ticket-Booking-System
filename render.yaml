@@ -1,0 +1,28 @@
+# Render Blueprint for the backend. The frontend is on Vercel.
+services:
+  - type: web
+    name: event-ticket-booking-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    # tsx and prisma are dev dependencies, and both are needed here.
+    buildCommand: npm ci --include=dev && npm run build && npm run db:migrate:turso && npm run db:seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.2
+      # Prisma needs this to be set, but the live site uses Turso instead.
+      - key: DATABASE_URL
+        value: file:./unused.db
+      - key: JWT_SECRET
+        generateValue: true
+      # Render asks for these when the service is created.
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

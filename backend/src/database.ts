@@ -1,6 +1,17 @@
+import { PrismaLibSQL } from '@prisma/adapter-libsql'
 import { Prisma, PrismaClient } from '../generated/prisma/client.js'
 
-export const prisma = new PrismaClient()
+const tursoUrl = process.env.TURSO_DATABASE_URL
+
+// The live site uses Turso (hosted SQLite). Without it, DATABASE_URL is used.
+export const prisma = tursoUrl
+  ? new PrismaClient({
+      adapter: new PrismaLibSQL({
+        url: tursoUrl,
+        authToken: process.env.TURSO_AUTH_TOKEN,
+      }),
+    })
+  : new PrismaClient()
 
 export const DatabaseError = {
   UniqueConstraint: 'P2002',

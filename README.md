@@ -91,6 +91,16 @@ npm run dev
 
 Open http://localhost:5173. Register to use the app as a normal user, or log in as the admin with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`.
 
+## Deployment
+
+| Part | Where | Settings |
+| --- | --- | --- |
+| Frontend | Vercel | `frontend/vercel.json`, which also sends `/api` calls to the backend |
+| Backend | Render | `render.yaml` |
+| Database | Turso (hosted SQLite) | `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Render |
+
+Render's free plan doesn't keep files between restarts, so the live site can't use a local SQLite file. Each deploy applies new migrations and runs the seed script.
+
 ## API
 
 Every route except health, register and login needs the header `Authorization: Bearer <token>`. Errors always look like `{ "error": "What went wrong" }`.
