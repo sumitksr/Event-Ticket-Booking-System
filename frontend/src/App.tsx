@@ -1,8 +1,27 @@
+import { Navigate, Route, Routes } from 'react-router'
+import { AuthProvider } from './auth/AuthProvider.tsx'
+import { GuestsOnly, RequireLogin } from './auth/RouteGuards.tsx'
+import { Layout } from './components/Layout.tsx'
+import { EventsPage } from './pages/EventsPage.tsx'
+import { LoginPage } from './pages/LoginPage.tsx'
+import { RegisterPage } from './pages/RegisterPage.tsx'
+
 function App() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Event Ticket Booking System</h1>
-    </main>
+    <AuthProvider>
+      <Routes>
+        <Route element={<GuestsOnly />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<RequireLogin />}>
+          <Route element={<Layout />}>
+            <Route path="/" element={<EventsPage />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AuthProvider>
   )
 }
 
