@@ -16,6 +16,8 @@ interface EventFormDialogProps {
 export function EventFormDialog({ event, onSave, onClose }: EventFormDialogProps) {
   const descriptionId = useId()
   const now = useNow()
+  // A past event keeps its date, but no other event can be moved into the past.
+  const isPast = event !== undefined && Date.parse(event.startsAt) <= now
 
   return (
     <FormDialog
@@ -35,7 +37,7 @@ export function EventFormDialog({ event, onSave, onClose }: EventFormDialogProps
           label="Date and time"
           name="startsAt"
           type="datetime-local"
-          min={event ? undefined : toDateTimeInput(now)}
+          min={isPast ? undefined : toDateTimeInput(now)}
           max="9999-12-31T23:59"
           defaultValue={event && toDateTimeInput(event.startsAt)}
           required

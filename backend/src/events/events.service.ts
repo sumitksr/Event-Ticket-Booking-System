@@ -20,10 +20,18 @@ function toEventError(error: unknown) {
   }
 }
 
+/** Finds past and upcoming events, for admins. */
+export function findAllEvents() {
+  return prisma.event.findMany({ orderBy: [{ startsAt: 'asc' }, { id: 'asc' }] })
+}
+
+const includesText = (text: string, part = '') =>
+  text.toLowerCase().includes(part.toLowerCase())
+
 /** Finds upcoming events that match every given filter, soonest first. */
-export function findUpcomingEvents(filters: EventFilters = {}) {
+export async function findUpcomingEvents(filters: EventFilters = {}) {
   // On SQLite, "contains" already ignores letter case.
-  return prisma.event.findMany({
+  const events = await prisma.event.findMany({
     where: {
       name: { contains: filters.name },
       venue: { contains: filters.venue },
@@ -33,6 +41,14 @@ export function findUpcomingEvents(filters: EventFilters = {}) {
     },
     orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
   })
+
+  // SQL treats % and _ as "anything", so check the text exactly as typed.
+  return events.filter(
+    (event) =>
+      includesText(event.name, filters.name) &&
+      includesText(event.venue, filters.venue) &&
+      includesText(event.category, filters.category),
+  )
 }
 
 export async function createEvent(data: CreateEventInput) {

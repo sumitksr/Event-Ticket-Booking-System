@@ -9,6 +9,7 @@ import { Notice } from '../components/Notice.tsx'
 import { TextField } from '../components/TextField.tsx'
 import { useApi } from '../hooks/useApi.ts'
 import { useApiData } from '../hooks/useApiData.ts'
+import { useNow } from '../hooks/useNow.ts'
 import type { TicketEvent } from '../types.ts'
 
 type OpenDialog =
@@ -19,8 +20,14 @@ export function AdminPage() {
   const callApi = useApi()
   const [dialog, setDialog] = useState<OpenDialog>()
   const [notice, setNotice] = useState('')
-  const { data, error, reload } = useApiData<{ events: TicketEvent[] }>('/events')
+  const { data, error, reload } = useApiData<{ events: TicketEvent[] }>(
+    '/events/all',
+  )
+  const now = useNow()
   const events = data?.events
+  const isPast = (event: TicketEvent) => Date.parse(event.startsAt) <= now
+  const upcomingEvents = events?.filter((event) => !isPast(event))
+  const pastEvents = events?.filter(isPast).reverse() // Latest first.
 
   const open = (newDialog: OpenDialog) => {
     setNotice('')
@@ -36,6 +43,20 @@ export function AdminPage() {
     reload()
   }
 
+  const eventList = (listedEvents: TicketEvent[]) => (
+    <ul className="space-y-4">
+      {listedEvents.map((event) => (
+        <AdminEventRow
+          key={event.id}
+          event={event}
+          onEdit={() => open({ type: 'edit', event })}
+          onAddSeats={() => open({ type: 'seats', event })}
+          onDelete={() => open({ type: 'delete', event })}
+        />
+      ))}
+    </ul>
+  )
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -46,21 +67,15 @@ export function AdminPage() {
         {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
         {!events && !error && <p className="text-gray-600">Loading events…</p>}
-        {events?.length === 0 && (
+        {upcomingEvents?.length === 0 && (
           <p className="text-gray-600">There are no upcoming events.</p>
         )}
-        {events && events.length > 0 && (
-          <ul className="space-y-4">
-            {events.map((event) => (
-              <AdminEventRow
-                key={event.id}
-                event={event}
-                onEdit={() => open({ type: 'edit', event })}
-                onAddSeats={() => open({ type: 'seats', event })}
-                onDelete={() => open({ type: 'delete', event })}
-              />
-            ))}
-          </ul>
+        {upcomingEvents && upcomingEvents.length > 0 && eventList(upcomingEvents)}
+        {pastEvents && pastEvents.length > 0 && (
+          <section>
+            <h2 className="mb-4 text-xl font-semibold">Past events</h2>
+            {eventList(pastEvents)}
+          </section>
         )}
       </div>
 

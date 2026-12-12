@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { BookingCard } from '../bookings/BookingCard.tsx'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
 import { FormDialog } from '../components/FormDialog.tsx'
+import { Notice } from '../components/Notice.tsx'
 import { formatTickets } from '../format.ts'
 import { useApi } from '../hooks/useApi.ts'
 import { useApiData } from '../hooks/useApiData.ts'
@@ -13,6 +14,7 @@ export function BookingsPage() {
   const callApi = useApi()
   const now = useNow()
   const [selected, setSelected] = useState<Booking>()
+  const [notice, setNotice] = useState('')
   const { data, error, reload } = useApiData<{ bookings: Booking[] }>(
     '/bookings/me',
   )
@@ -22,6 +24,7 @@ export function BookingsPage() {
     try {
       await callApi(`/bookings/${booking.id}/cancel`, { method: 'POST' })
       setSelected(undefined)
+      setNotice(`Cancelled your booking for ${booking.event.name}.`)
     } finally {
       reload()
     }
@@ -31,6 +34,7 @@ export function BookingsPage() {
     <>
       <h1 className="text-2xl font-semibold">My bookings</h1>
       <div className="mt-6 space-y-6">
+        {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
         {!bookings && !error && (
           <p className="text-gray-600">Loading bookings…</p>
@@ -50,7 +54,10 @@ export function BookingsPage() {
                 key={booking.id}
                 booking={booking}
                 hasStarted={Date.parse(booking.event.startsAt) <= now}
-                onCancel={() => setSelected(booking)}
+                onCancel={() => {
+                  setNotice('')
+                  setSelected(booking)
+                }}
               />
             ))}
           </ul>

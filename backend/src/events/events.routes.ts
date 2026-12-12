@@ -13,6 +13,7 @@ import {
   addSeats,
   createEvent,
   deleteEvent,
+  findAllEvents,
   findUpcomingEvents,
   updateEvent,
 } from './events.service.js'
@@ -23,6 +24,11 @@ eventsRouter.use(requireAuth)
 
 eventsRouter.get('/', async (_req, res) => {
   res.json({ events: await findUpcomingEvents() })
+})
+
+// Includes past events, which the other lists leave out.
+eventsRouter.get('/all', requireAdmin, async (_req, res) => {
+  res.json({ events: await findAllEvents() })
 })
 
 eventsRouter.get('/search', async (req, res) => {
