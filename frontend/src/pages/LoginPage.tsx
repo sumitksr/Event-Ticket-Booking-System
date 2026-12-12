@@ -13,6 +13,7 @@ export function LoginPage() {
   return (
     <AuthForm
       title="Log in"
+      subtitle="Book tickets and see your bookings."
       submitLabel="Log in"
       notice={state?.notice}
       // GuestsOnly moves on to the events page as soon as the user is set.

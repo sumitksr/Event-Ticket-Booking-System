@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { BookingCard } from '../bookings/BookingCard.tsx'
+import { EmptyState } from '../components/EmptyState.tsx'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
 import { FormDialog } from '../components/FormDialog.tsx'
 import { Notice } from '../components/Notice.tsx'
+import { PageHeader } from '../components/PageHeader.tsx'
 import { TextLink } from '../components/TextLink.tsx'
 import { hasStarted } from '../events/hasStarted.ts'
 import { formatTickets } from '../format.ts'
@@ -33,18 +35,21 @@ export function BookingsPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">My bookings</h1>
-      <div className="mt-6 space-y-6">
+      <PageHeader
+        title="My bookings"
+        subtitle="You can cancel a booking until its event starts."
+      />
+      <div className="space-y-6">
         {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
         {!bookings && !error && (
-          <p className="text-stone-600">Loading bookings…</p>
+          <EmptyState>Loading bookings…</EmptyState>
         )}
         {bookings?.length === 0 && (
-          <p className="text-stone-600">
+          <EmptyState>
             You have no bookings yet.{' '}
             <TextLink to="/">Find an event</TextLink>
-          </p>
+          </EmptyState>
         )}
         {bookings && bookings.length > 0 && (
           <ul className="space-y-4">

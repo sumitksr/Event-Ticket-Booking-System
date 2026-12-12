@@ -3,7 +3,7 @@ export function ErrorMessage({ message }: { message: string }) {
   return (
     <p
       role="alert"
-      className="border-l-4 border-red-700 bg-red-50 text-red-900 p-3 text-sm font-medium"
+      className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm font-medium text-red-900"
     >
       {message}
     </p>

@@ -2,9 +2,13 @@ import type { ReactNode } from 'react'
 import { useFormSubmit, type FormValues } from '../hooks/useFormSubmit.ts'
 import { Button } from './Button.tsx'
 import { ErrorMessage } from './ErrorMessage.tsx'
+import { Logo } from './Logo.tsx'
+import { Notice } from './Notice.tsx'
+import { TearLine } from './TearLine.tsx'
 
 interface AuthFormProps {
   title: string
+  subtitle: string
   submitLabel: string
   notice?: string
   /** Receives the field values. Any error it throws is shown in the form. */
@@ -13,9 +17,10 @@ interface AuthFormProps {
   footer: ReactNode
 }
 
-/** The centred card shared by the login and register pages. */
+/** The ticket-shaped card shared by the login and register pages. */
 export function AuthForm({
   title,
+  subtitle,
   submitLabel,
   notice,
   onSubmit,
@@ -25,23 +30,29 @@ export function AuthForm({
   const { error, isSubmitting, handleSubmit } = useFormSubmit(onSubmit)
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-stone-900 px-4 py-12 text-stone-900">
-      <p className="mb-6 text-xl font-semibold text-white">Event Tickets</p>
-      <div className="w-full max-w-sm rounded-xl border-t-4 border-brand bg-white p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        {notice && (
-          <p role="status" className="mt-4 rounded-md bg-stone-100 p-3 text-sm">
-            {notice}
-          </p>
-        )}
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          {children}
-          <ErrorMessage message={error} />
-          <Button type="submit" disabled={isSubmitting} className="w-full">
-            {isSubmitting ? 'Please wait…' : submitLabel}
-          </Button>
-        </form>
-        <p className="mt-6 text-center text-sm text-stone-600">{footer}</p>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-page px-4 py-12 text-stone-900">
+      <Logo />
+      <div className="w-full max-w-sm overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
+        <div className="px-6 pt-6 pb-4 sm:px-8 sm:pt-8">
+          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+          <p className="mt-1 text-sm text-stone-600">{subtitle}</p>
+          {notice && (
+            <div className="mt-4">
+              <Notice>{notice}</Notice>
+            </div>
+          )}
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            {children}
+            <ErrorMessage message={error} />
+            <Button type="submit" disabled={isSubmitting} className="w-full">
+              {isSubmitting ? 'Please wait…' : submitLabel}
+            </Button>
+          </form>
+        </div>
+        <TearLine />
+        <p className="px-6 pt-3 pb-6 text-center text-sm text-stone-600">
+          {footer}
+        </p>
       </div>
     </main>
   )

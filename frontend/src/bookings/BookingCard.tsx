@@ -14,7 +14,7 @@ export function BookingCard({ booking, hasStarted, onCancel }: BookingCardProps)
   const isCancelled = booking.status === 'CANCELLED'
 
   return (
-    <li className="flex flex-col gap-4 rounded-lg border border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
+    <li className="flex flex-col gap-4 rounded-xl border border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
       <EventSummary event={event}>
         <p className="mt-2 text-sm font-medium">
           {formatTickets(booking.tickets)} · {formatMoney(booking.totalPriceCents)}

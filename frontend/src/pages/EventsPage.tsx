@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { EmptyState } from '../components/EmptyState.tsx'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
 import { Notice } from '../components/Notice.tsx'
+import { PageHeader } from '../components/PageHeader.tsx'
 import { BookingDialog } from '../events/BookingDialog.tsx'
 import { EventCard } from '../events/EventCard.tsx'
 import { EventFilters } from '../events/EventFilters.tsx'
@@ -40,11 +42,11 @@ export function EventsPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Events</h1>
-      <p className="mt-1 text-stone-600">
-        Find something worth going to, and book your seat in seconds.
-      </p>
-      <div className="mt-6 space-y-6">
+      <PageHeader
+        title="Events"
+        subtitle="Find something worth going to, and book your seat in seconds."
+      />
+      <div className="space-y-6">
         <EventFilters onSearch={(values) => setQuery(toSearchQuery(values))} />
         {notice && (
           <Notice>
@@ -55,9 +57,9 @@ export function EventsPage() {
           </Notice>
         )}
         <ErrorMessage message={error} />
-        {!events && !error && <p className="text-stone-600">Loading events…</p>}
+        {!events && !error && <EmptyState>Loading events…</EmptyState>}
         {events?.length === 0 && (
-          <p className="text-stone-600">No upcoming events found.</p>
+          <EmptyState>No upcoming events found.</EmptyState>
         )}
         {events && events.length > 0 && (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

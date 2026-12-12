@@ -21,7 +21,7 @@ export function EventFilters({ onSearch }: EventFiltersProps) {
       role="search"
       onSubmit={handleSubmit}
       onReset={() => onSearch({})}
-      className="rounded-lg border border-stone-200 bg-white p-4"
+      className="rounded-xl border border-stone-200 bg-white p-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">

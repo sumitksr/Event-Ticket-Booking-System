@@ -19,25 +19,25 @@ export function AdminEventRow({
   onDelete,
 }: AdminEventRowProps) {
   const actions = [
-    { label: 'Edit', onClick: onEdit },
-    { label: 'Add seats', onClick: onAddSeats },
-    { label: 'Remove seats', onClick: onRemoveSeats },
-    { label: 'Delete', onClick: onDelete },
-  ]
+    { label: 'Edit', onClick: onEdit, variant: 'secondary' },
+    { label: 'Add seats', onClick: onAddSeats, variant: 'secondary' },
+    { label: 'Remove seats', onClick: onRemoveSeats, variant: 'secondary' },
+    { label: 'Delete', onClick: onDelete, variant: 'danger' },
+  ] as const
 
   return (
-    <li className="flex flex-col gap-4 rounded-lg border border-stone-200 bg-white p-5 lg:flex-row lg:items-center">
+    <li className="flex flex-col gap-4 rounded-xl border border-stone-200 bg-white p-5 lg:flex-row lg:items-center">
       <EventSummary event={event} showCode>
         <p className="mt-2 text-sm font-medium">
           {formatMoney(event.priceCents)} · {event.seatsAvailable} seats left
         </p>
       </EventSummary>
-      <div className="flex flex-wrap gap-2">
-        {actions.map(({ label, onClick }) => (
+      <div className="grid grid-cols-2 gap-2 sm:flex">
+        {actions.map(({ label, onClick, variant }) => (
           <Button
             key={label}
-            variant="secondary"
-            className="flex-1 whitespace-nowrap"
+            variant={variant}
+            className="flex-1 text-sm whitespace-nowrap"
             aria-label={`${label}: ${event.name}`}
             onClick={onClick}
           >

@@ -10,6 +10,7 @@ export function RegisterPage() {
   return (
     <AuthForm
       title="Create an account"
+      subtitle="It only takes a minute."
       submitLabel="Register"
       onSubmit={async (values) => {
         await sendRequest('/auth/register', { method: 'POST', body: values })

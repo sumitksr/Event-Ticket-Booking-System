@@ -3,8 +3,10 @@ import { AdminDialogs, type AdminDialog } from '../admin/AdminDialogs.tsx'
 import { AdminEventRow } from '../admin/AdminEventRow.tsx'
 import type { RequestOptions } from '../api.ts'
 import { Button } from '../components/Button.tsx'
+import { EmptyState } from '../components/EmptyState.tsx'
 import { ErrorMessage } from '../components/ErrorMessage.tsx'
 import { Notice } from '../components/Notice.tsx'
+import { PageHeader } from '../components/PageHeader.tsx'
 import { hasStarted } from '../events/hasStarted.ts'
 import { useApi } from '../hooks/useApi.ts'
 import { useApiData } from '../hooks/useApiData.ts'
@@ -55,16 +57,17 @@ export function AdminPage() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Manage events</h1>
-        <Button onClick={() => open({ type: 'add' })}>Add event</Button>
-      </div>
-      <div className="mt-6 space-y-6">
+      <PageHeader
+        title="Manage events"
+        subtitle="Add and change events, and keep their seats up to date."
+        action={<Button onClick={() => open({ type: 'add' })}>Add event</Button>}
+      />
+      <div className="space-y-6">
         {notice && <Notice>{notice}</Notice>}
         <ErrorMessage message={error} />
-        {!events && !error && <p className="text-stone-600">Loading events…</p>}
+        {!events && !error && <EmptyState>Loading events…</EmptyState>}
         {upcomingEvents?.length === 0 && (
-          <p className="text-stone-600">There are no upcoming events.</p>
+          <EmptyState>There are no upcoming events.</EmptyState>
         )}
         {upcomingEvents && upcomingEvents.length > 0 && eventList(upcomingEvents)}
         {pastEvents && pastEvents.length > 0 && (
