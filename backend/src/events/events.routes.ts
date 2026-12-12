@@ -4,7 +4,7 @@ import { bookTicketsSchema } from '../bookings/bookings.schemas.js'
 import { bookTickets } from '../bookings/bookings.service.js'
 import { idSchema, parseInput } from '../validation.js'
 import {
-  addSeatsSchema,
+  changeSeatsSchema,
   createEventSchema,
   searchEventsSchema,
   updateEventSchema,
@@ -15,6 +15,7 @@ import {
   deleteEvent,
   findAllEvents,
   findUpcomingEvents,
+  removeSeats,
   updateEvent,
 } from './events.service.js'
 
@@ -54,8 +55,14 @@ eventsRouter.delete('/:id', requireAdmin, async (req, res) => {
 
 eventsRouter.post('/:id/add-seats', requireAdmin, async (req, res) => {
   const id = parseInput(idSchema, req.params.id)
-  const { seats } = parseInput(addSeatsSchema, req.body)
+  const { seats } = parseInput(changeSeatsSchema, req.body)
   res.json({ event: await addSeats(id, seats) })
+})
+
+eventsRouter.post('/:id/remove-seats', requireAdmin, async (req, res) => {
+  const id = parseInput(idSchema, req.params.id)
+  const { seats } = parseInput(changeSeatsSchema, req.body)
+  res.json({ event: await removeSeats(id, seats) })
 })
 
 eventsRouter.post('/:id/book', async (req, res) => {

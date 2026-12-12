@@ -42,7 +42,7 @@ export const createEventSchema = z.object({
 
 export const updateEventSchema = createEventSchema.partial()
 
-export const addSeatsSchema = z.object({
+export const changeSeatsSchema = z.object({
   seats: wholeNumber('Seats', 1, MAX_SEATS),
 })
 

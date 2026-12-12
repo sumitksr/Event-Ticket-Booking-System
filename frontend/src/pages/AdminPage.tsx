@@ -14,7 +14,7 @@ import type { TicketEvent } from '../types.ts'
 
 type OpenDialog =
   | { type: 'add' }
-  | { type: 'edit' | 'seats' | 'delete'; event: TicketEvent }
+  | { type: 'edit' | 'add-seats' | 'remove-seats' | 'delete'; event: TicketEvent }
 
 export function AdminPage() {
   const callApi = useApi()
@@ -50,7 +50,8 @@ export function AdminPage() {
           key={event.id}
           event={event}
           onEdit={() => open({ type: 'edit', event })}
-          onAddSeats={() => open({ type: 'seats', event })}
+          onAddSeats={() => open({ type: 'add-seats', event })}
+          onRemoveSeats={() => open({ type: 'remove-seats', event })}
           onDelete={() => open({ type: 'delete', event })}
         />
       ))}
@@ -100,22 +101,26 @@ export function AdminPage() {
           onClose={close}
         />
       )}
-      {dialog?.type === 'seats' && (
+      {(dialog?.type === 'add-seats' || dialog?.type === 'remove-seats') && (
         <FormDialog
-          title={`Add seats to ${dialog.event.name}`}
-          submitLabel="Add seats"
+          title={
+            dialog.type === 'add-seats'
+              ? `Add seats to ${dialog.event.name}`
+              : `Remove seats from ${dialog.event.name}`
+          }
+          submitLabel={dialog.type === 'add-seats' ? 'Add seats' : 'Remove seats'}
           closeLabel="Close"
           onSubmit={({ seats }) =>
             save(
-              `/events/${dialog.event.id}/add-seats`,
+              `/events/${dialog.event.id}/${dialog.type}`,
               { method: 'POST', body: { seats: Number(seats) } },
-              `Added seats to ${dialog.event.name}.`,
+              `Updated the seats for ${dialog.event.name}.`,
             )
           }
           onClose={close}
         >
           <TextField
-            label="Seats to add"
+            label={dialog.type === 'add-seats' ? 'Seats to add' : 'Seats to remove'}
             name="seats"
             type="number"
             min={1}

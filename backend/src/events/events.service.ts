@@ -86,3 +86,23 @@ export async function addSeats(id: number, seats: number) {
     throw toEventError(error)
   }
 }
+
+/** Removes unsold seats. Seats that are already booked are never touched. */
+export function removeSeats(id: number, seats: number) {
+  return prisma.$transaction(async (tx) => {
+    // One update checks and removes, so a booking can't slip in between.
+    const { count } = await tx.event.updateMany({
+      where: { id, seatsAvailable: { gte: seats } },
+      data: { seatsAvailable: { decrement: seats } },
+    })
+    const event = await tx.event.findUnique({ where: { id } })
+    if (!event) throw new HttpError(404, 'Event not found')
+    if (count === 0) {
+      throw new HttpError(
+        409,
+        `You can't remove more seats than are available (${event.seatsAvailable})`,
+      )
+    }
+    return event
+  })
+}
