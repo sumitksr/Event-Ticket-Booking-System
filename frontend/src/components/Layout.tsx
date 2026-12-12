@@ -1,5 +1,9 @@
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext.ts'
+import { Button } from './Button.tsx'
+
+const linkStyle = ({ isActive }: { isActive: boolean }) =>
+  `py-2 ${isActive ? 'font-medium underline underline-offset-8' : 'text-gray-600 hover:text-black'}`
 
 /** The header shown on every page after logging in. */
 export function Layout() {
@@ -8,19 +12,24 @@ export function Layout() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
       <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+        {/* On phones the page links move to a second row. */}
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3">
           <Link to="/" className="shrink-0 font-semibold">
             Event Tickets
           </Link>
-          <div className="flex min-w-0 items-center gap-4 text-sm">
+          <nav className="order-last flex w-full gap-6 text-sm sm:order-none sm:w-auto">
+            <NavLink to="/" className={linkStyle}>
+              Events
+            </NavLink>
+            <NavLink to="/bookings" className={linkStyle}>
+              My bookings
+            </NavLink>
+          </nav>
+          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-4 text-sm">
             <span className="truncate text-gray-600">{session?.user.name}</span>
-            <button
-              type="button"
-              onClick={logOut}
-              className="shrink-0 rounded-md border border-gray-400 px-3 py-1.5 font-medium hover:bg-gray-100"
-            >
+            <Button variant="secondary" className="shrink-0" onClick={logOut}>
               Log out
-            </button>
+            </Button>
           </div>
         </div>
       </header>

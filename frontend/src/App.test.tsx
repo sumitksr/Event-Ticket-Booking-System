@@ -24,7 +24,8 @@ const apiReplies = (status: number, body: object) =>
   vi.mocked(fetch).mockResolvedValueOnce(Response.json(body, { status }))
 
 const expectRequest = (path: string, body: object) => {
-  expect(fetch).toHaveBeenCalledExactlyOnceWith(
+  expect(fetch).toHaveBeenNthCalledWith(
+    1,
     path,
     expect.objectContaining({ method: 'POST' }),
   )

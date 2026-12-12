@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import { AuthProvider } from './auth/AuthProvider.tsx'
 import { GuestsOnly, RequireLogin } from './auth/RouteGuards.tsx'
 import { Layout } from './components/Layout.tsx'
+import { BookingsPage } from './pages/BookingsPage.tsx'
 import { EventsPage } from './pages/EventsPage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { RegisterPage } from './pages/RegisterPage.tsx'
@@ -17,6 +18,7 @@ function App() {
         <Route element={<RequireLogin />}>
           <Route element={<Layout />}>
             <Route path="/" element={<EventsPage />} />
+            <Route path="/bookings" element={<BookingsPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

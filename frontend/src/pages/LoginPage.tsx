@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { postJson } from '../api.ts'
+import { sendRequest } from '../api.ts'
 import { useAuth } from '../auth/AuthContext.ts'
 import type { Session } from '../auth/session.ts'
 import { AuthForm } from '../components/AuthForm.tsx'
@@ -18,7 +18,12 @@ export function LoginPage() {
       notice={state?.notice}
       // GuestsOnly moves on to the events page as soon as the user is set.
       onSubmit={async (values) =>
-        logIn(await postJson<Session>('/auth/login', values))
+        logIn(
+          await sendRequest<Session>('/auth/login', {
+            method: 'POST',
+            body: values,
+          }),
+        )
       }
       footer={
         <>

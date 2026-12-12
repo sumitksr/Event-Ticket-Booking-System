@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router'
-import { postJson } from '../api.ts'
+import { sendRequest } from '../api.ts'
 import { AuthForm } from '../components/AuthForm.tsx'
 import { TextField } from '../components/TextField.tsx'
 
@@ -13,7 +13,7 @@ export function RegisterPage() {
       title="Create an account"
       submitLabel="Register"
       onSubmit={async (values) => {
-        await postJson('/auth/register', values)
+        await sendRequest('/auth/register', { method: 'POST', body: values })
         await navigate('/login', {
           state: { notice: 'Account created. You can log in now.' },
         })

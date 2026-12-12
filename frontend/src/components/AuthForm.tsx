@@ -1,4 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
+import { Button } from './Button.tsx'
+import { ErrorMessage } from './ErrorMessage.tsx'
 
 interface AuthFormProps {
   title: string
@@ -48,21 +50,10 @@ export function AuthForm({
         )}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {children}
-          {error && (
-            <p
-              role="alert"
-              className="border-l-4 border-black bg-gray-100 p-3 text-sm font-medium"
-            >
-              {error}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-md bg-black px-4 py-2 font-medium text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:bg-gray-500"
-          >
+          <ErrorMessage message={error} />
+          <Button type="submit" disabled={isSubmitting} className="w-full">
             {isSubmitting ? 'Please wait…' : submitLabel}
-          </button>
+          </Button>
         </form>
         <p className="mt-6 text-center text-sm text-gray-600">{footer}</p>
       </div>

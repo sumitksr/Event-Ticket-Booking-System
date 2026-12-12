@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { AuthContext } from './AuthContext.ts'
 import {
   clearSession,
@@ -15,10 +15,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     saveSession(newSession)
     setSession(newSession)
   }
-  const logOut = () => {
+  // Kept stable because API calls depend on it.
+  const logOut = useCallback(() => {
     clearSession()
     setSession(null)
-  }
+  }, [])
 
   return <AuthContext value={{ session, logIn, logOut }}>{children}</AuthContext>
 }
