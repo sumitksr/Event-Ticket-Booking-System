@@ -18,5 +18,5 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "generated", "prisma.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "generated", "prisma", "prisma.config.ts", "vitest.config.ts"]
 }

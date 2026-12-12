@@ -5,7 +5,7 @@ import { HttpError } from '../errors.js'
 import type { LoginInput, RegisterInput } from './auth.schemas.js'
 import { createToken } from './auth.tokens.js'
 
-const HASH_ROUNDS = 10
+export const HASH_ROUNDS = 10
 
 /** Picks the fields that are safe to return, leaving out the password hash. */
 function toPublicUser({ id, name, email, role }: User) {
