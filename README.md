@@ -157,16 +157,24 @@ On a phone:
 
 ## My AI Usage
 
-**Tool:** Claude Code with Claude Opus 5.5. The full chat history is in [`prompts/`](prompts).
+**Tool:** Claude Code with Claude Opus 5.5. The chat that built this repository is in [`prompts/`](prompts), and can also be [read online](https://claude.ai/code/cshk_01EUKqb1c6KPHeQSVB5wcEKb9JEYSfj5fFJAiqje67fjyr). Earlier chats are not included.
 
 **How I used it:**
 
 - **First version.** I first asked Claude to complete the whole assessment in a separate folder. I then decided to start again from scratch in this repository and build it one step at a time.
-- **Prompts.** In that first chat I also asked Claude to write the setup commands and the step-by-step prompts for the rebuild, including a first draft of the database design. Many of the longer prompts in this repository's chats started there.
+- **Prompts.** In that first chat I also asked Claude to write the setup commands and the step-by-step prompts for the rebuild, including a first draft of the database design. Many of the longer prompts in this repository's chat started there.
 - **Code and tests.** Claude wrote most of the code, tests and commit messages here. For the backend I asked for failing tests first, then for just enough code to make them pass.
 - **Checking.** I asked Claude to compare the finished app with the assessment, run the tests and try the app in a browser. I then chose which of the problems it found to fix.
 - **Documents.** Claude drafted this README and the test report, and took the screenshots.
 
 **My reflection:**
 
-_To be written by me before submitting._
+AI made this project much faster to build, but it worked best when I kept the steps small and made the decisions myself. I went one part at a time: setup, database, login, events, bookings, then the frontend.
+
+For the backend I asked for failing tests first, so there was something to review before any code was written. For the database I started from a design drafted with Claude in the earlier chat, and had it checked against the assessment before anything was created. The design kept money in cents, saved the total price in each booking, and didn't let an event with bookings be deleted.
+
+Overselling was my main worry. I asked for the seat check and the seat update to happen in one step inside a transaction, and for a test where two people try to book the last seats at the same time. I also asked Claude to explain the login tokens, the search filters and what happens when two people book together, because I didn't want code in the project that I couldn't explain.
+
+AI also made mistakes. One frontend test was wrong even though the page was right, and a temporary file ended up in a commit. Near the end I asked for an honest list of what was missing or weak before anything was fixed, and I chose what to fix from it.
+
+The main thing I would change is the frontend testing. I stopped writing tests first partway through it, so the events, bookings and admin pages were checked in the browser but have no automated tests of their own. Next time I would keep the same test-first steps for the whole project.
