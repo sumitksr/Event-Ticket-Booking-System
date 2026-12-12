@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { requireAdmin, requireAuth } from '../auth/auth.middleware.js'
-import { parseBody } from '../validation.js'
+import { parseInput } from '../validation.js'
 import {
   addSeatsSchema,
   createEventSchema,
@@ -25,28 +25,28 @@ eventsRouter.get('/', async (_req, res) => {
 })
 
 eventsRouter.get('/search', async (req, res) => {
-  const filters = parseBody(searchEventsSchema, req.query)
+  const filters = parseInput(searchEventsSchema, req.query)
   res.json({ events: await findUpcomingEvents(filters) })
 })
 
 eventsRouter.post('/', requireAdmin, async (req, res) => {
-  const event = await createEvent(parseBody(createEventSchema, req.body))
+  const event = await createEvent(parseInput(createEventSchema, req.body))
   res.status(201).json({ event })
 })
 
 eventsRouter.put('/:id', requireAdmin, async (req, res) => {
-  const id = parseBody(eventIdSchema, req.params.id)
-  const event = await updateEvent(id, parseBody(updateEventSchema, req.body))
+  const id = parseInput(eventIdSchema, req.params.id)
+  const event = await updateEvent(id, parseInput(updateEventSchema, req.body))
   res.json({ event })
 })
 
 eventsRouter.delete('/:id', requireAdmin, async (req, res) => {
-  await deleteEvent(parseBody(eventIdSchema, req.params.id))
+  await deleteEvent(parseInput(eventIdSchema, req.params.id))
   res.status(204).end()
 })
 
 eventsRouter.post('/:id/add-seats', requireAdmin, async (req, res) => {
-  const id = parseBody(eventIdSchema, req.params.id)
-  const { seats } = parseBody(addSeatsSchema, req.body)
+  const id = parseInput(eventIdSchema, req.params.id)
+  const { seats } = parseInput(addSeatsSchema, req.body)
   res.json({ event: await addSeats(id, seats) })
 })

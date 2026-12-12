@@ -1,12 +1,11 @@
 import bcrypt from 'bcryptjs'
-import { Prisma, type User } from '../../generated/prisma/client.js'
-import { prisma } from '../database.js'
+import type { User } from '../../generated/prisma/client.js'
+import { DatabaseError, getDatabaseErrorCode, prisma } from '../database.js'
 import { HttpError } from '../errors.js'
 import type { LoginInput, RegisterInput } from './auth.schemas.js'
 import { createToken } from './auth.tokens.js'
 
 const HASH_ROUNDS = 10
-const UNIQUE_CONSTRAINT_FAILED = 'P2002'
 
 /** Picks the fields that are safe to return, leaving out the password hash. */
 function toPublicUser({ id, name, email, role }: User) {
@@ -21,10 +20,7 @@ export async function registerUser({ name, email, password }: RegisterInput) {
     return toPublicUser(user)
   } catch (error) {
     // Relying on the unique constraint also covers two sign-ups at once.
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === UNIQUE_CONSTRAINT_FAILED
-    ) {
+    if (getDatabaseErrorCode(error) === DatabaseError.UniqueConstraint) {
       throw new HttpError(409, 'Email is already registered')
     }
     throw error

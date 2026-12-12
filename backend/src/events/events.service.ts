@@ -1,5 +1,4 @@
-import { Prisma } from '../../generated/prisma/client.js'
-import { prisma } from '../database.js'
+import { DatabaseError, getDatabaseErrorCode, prisma } from '../database.js'
 import { HttpError } from '../errors.js'
 import type {
   CreateEventInput,
@@ -9,17 +8,16 @@ import type {
 
 /** Turns the database errors we expect into clear messages for the client. */
 function toEventError(error: unknown) {
-  if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    switch (error.code) {
-      case 'P2002': // Unique constraint failed
-        return new HttpError(409, 'Event code is already in use')
-      case 'P2003': // Foreign key constraint failed
-        return new HttpError(409, 'An event with bookings cannot be deleted')
-      case 'P2025': // Record not found
-        return new HttpError(404, 'Event not found')
-    }
+  switch (getDatabaseErrorCode(error)) {
+    case DatabaseError.UniqueConstraint:
+      return new HttpError(409, 'Event code is already in use')
+    case DatabaseError.ForeignKeyConstraint:
+      return new HttpError(409, 'An event with bookings cannot be deleted')
+    case DatabaseError.RecordNotFound:
+      return new HttpError(404, 'Event not found')
+    default:
+      return error
   }
-  return error
 }
 
 /** Finds upcoming events that match every given filter, soonest first. */
