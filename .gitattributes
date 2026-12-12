@@ -1,0 +1,2 @@
+# Keep the chat history exactly as it was saved.
+prompts/** -text
