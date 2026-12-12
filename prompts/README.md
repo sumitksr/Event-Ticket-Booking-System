@@ -1,6 +1,6 @@
 # AI chat history
 
-The Claude Code chat that built this repository, as the tool saved it. It can also be [read online](https://claude.ai/code/cshk_01EUKqb1c6KPHeQSVB5wcEKb9JEYSfj5fFJAiqje67fjyr). Earlier chats are not included.
+The Claude Code chat that built this repository, as the tool saved it. It can also be [read online](https://claude.ai/code/cshk_01EUKqb1c6KPHeQSVB5wcEKb9JEYSfj5fFJAiqje67fjyr).
 
 Each line of the `.jsonl` file is one message or event. The `.jpg` files are browser screenshots Claude took while checking the app.
 

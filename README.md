@@ -169,7 +169,7 @@ On a phone:
 
 ## My AI Usage
 
-**Tool:** Claude Code with Claude Opus 5.5. The chat that built this repository is in [`prompts/`](prompts), and can also be [read online](https://claude.ai/code/cshk_01EUKqb1c6KPHeQSVB5wcEKb9JEYSfj5fFJAiqje67fjyr). Earlier chats are not included.
+**Tool:** Claude Code with Claude Opus 5.5. The chat that built this repository is in [`prompts/`](prompts), and can also be [read online](https://claude.ai/code/cshk_01EUKqb1c6KPHeQSVB5wcEKb9JEYSfj5fFJAiqje67fjyr).
 
 **How I used it:**
 
