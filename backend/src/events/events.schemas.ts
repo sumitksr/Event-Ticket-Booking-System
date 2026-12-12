@@ -1,7 +1,6 @@
 import { z } from 'zod'
 
 // Upper limits keep values well inside the database's 32-bit integers.
-const MAX_ID = 2_147_483_647
 const MAX_PRICE_CENTS = 100_000_000
 const MAX_SEATS = 1_000_000
 
@@ -28,12 +27,6 @@ const priceInQuery = (label: string) =>
     .regex(/^\d+$/, `${label} must be a whole number of cents`)
     .transform(Number)
     .pipe(wholeNumber(label, 0, MAX_PRICE_CENTS))
-
-export const eventIdSchema = z.coerce
-  .number('Event id must be a number')
-  .int('Event id must be a whole number')
-  .min(1, 'Event id must be at least 1')
-  .max(MAX_ID, 'Event id is too large')
 
 export const createEventSchema = z.object({
   // Codes are saved in capitals so letter case never creates a duplicate.

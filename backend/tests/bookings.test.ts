@@ -100,6 +100,7 @@ describe('POST /api/events/:id/book', () => {
     ['negative', -1],
     ['not a whole number', 1.5],
     ['text', '2'],
+    ['too large for the database', 10_000_000_000],
   ])('returns 400 when tickets is %s', async (_description, tickets) => {
     const event = await createEvent({ seatsAvailable: 10 })
 

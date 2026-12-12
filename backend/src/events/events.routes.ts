@@ -1,10 +1,11 @@
 import { Router } from 'express'
 import { requireAdmin, requireAuth } from '../auth/auth.middleware.js'
-import { parseInput } from '../validation.js'
+import { bookTicketsSchema } from '../bookings/bookings.schemas.js'
+import { bookTickets } from '../bookings/bookings.service.js'
+import { idSchema, parseInput } from '../validation.js'
 import {
   addSeatsSchema,
   createEventSchema,
-  eventIdSchema,
   searchEventsSchema,
   updateEventSchema,
 } from './events.schemas.js'
@@ -35,18 +36,25 @@ eventsRouter.post('/', requireAdmin, async (req, res) => {
 })
 
 eventsRouter.put('/:id', requireAdmin, async (req, res) => {
-  const id = parseInput(eventIdSchema, req.params.id)
+  const id = parseInput(idSchema, req.params.id)
   const event = await updateEvent(id, parseInput(updateEventSchema, req.body))
   res.json({ event })
 })
 
 eventsRouter.delete('/:id', requireAdmin, async (req, res) => {
-  await deleteEvent(parseInput(eventIdSchema, req.params.id))
+  await deleteEvent(parseInput(idSchema, req.params.id))
   res.status(204).end()
 })
 
 eventsRouter.post('/:id/add-seats', requireAdmin, async (req, res) => {
-  const id = parseInput(eventIdSchema, req.params.id)
+  const id = parseInput(idSchema, req.params.id)
   const { seats } = parseInput(addSeatsSchema, req.body)
   res.json({ event: await addSeats(id, seats) })
+})
+
+eventsRouter.post('/:id/book', async (req, res) => {
+  const id = parseInput(idSchema, req.params.id)
+  const { tickets } = parseInput(bookTicketsSchema, req.body)
+  const booking = await bookTickets(res.locals.user.id, id, tickets)
+  res.status(201).json({ booking })
 })
